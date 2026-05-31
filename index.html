@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GymVision — Inteligência em Movimento</title>
+<link rel="icon" type="image/png" href="/gymicon.png" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============ SPLASH ============ -->
+<section id="tela-splash" class="tela ativa splash">
+  <div class="splash-conteudo">
+    <h1 class="logo logo-grande"><span class="logo-gym">Gym</span><span class="logo-vision">Vision</span></h1>
+    <p class="slogan">Inteligência em Movimento</p>
+    <button class="btn btn-primario" onclick="mostrarTela('tela-login')">Entrar 💪</button>
+    <p class="dica">Usuário de teste: <b>pedro</b> / senha: <b>1234</b></p>
+  </div>
+</section>
+
+<!-- ============ LOGIN ============ -->
+<section id="tela-login" class="tela">
+  <div class="card card-auth">
+    <h2 class="logo"><span class="logo-gym">Gym</span><span class="logo-vision">Vision</span></h2>
+    <h3>Entrar</h3>
+    <input id="login-usuario" type="text" placeholder="Usuário" />
+    <input id="login-senha" type="password" placeholder="Senha" />
+    <p id="login-erro" class="erro"></p>
+    <button class="btn btn-primario" onclick="login()">Entrar</button>
+    <button class="btn btn-secundario" onclick="mostrarTela('tela-cadastro')">Criar conta</button>
+    <button class="btn-link" onclick="mostrarTela('tela-splash')">← Voltar</button>
+  </div>
+</section>
+
+<!-- ============ CADASTRO ============ -->
+<section id="tela-cadastro" class="tela">
+  <div class="card card-auth">
+    <h2 class="logo"><span class="logo-gym">Gym</span><span class="logo-vision">Vision</span></h2>
+    <h3>Criar conta</h3>
+    <input id="cad-nome" type="text" placeholder="Nome completo" />
+    <input id="cad-usuario" type="text" placeholder="Usuário" />
+    <input id="cad-senha" type="password" placeholder="Senha" />
+    <p id="cad-msg" class="erro"></p>
+    <button class="btn btn-primario" onclick="cadastrarUsuario()">Cadastrar</button>
+    <button class="btn-link" onclick="mostrarTela('tela-login')">← Já tenho conta</button>
+  </div>
+</section>
+
+<!-- ============ APP (logado) ============ -->
+<section id="tela-app" class="tela">
+  <header class="topbar">
+    <h2 class="logo"><span class="logo-gym">Gym</span><span class="logo-vision">Vision</span></h2>
+    <button class="btn-sair" onclick="logout()">Sair ⎋</button>
+  </header>
+
+  <nav class="navbar">
+    <button class="nav-btn ativo" data-view="dashboard" onclick="trocarView('dashboard', this)">🏠 Início</button>
+    <button class="nav-btn" data-view="relatorio" onclick="trocarView('relatorio', this)">📊 Relatório</button>
+    <button class="nav-btn" data-view="pesquisa" onclick="trocarView('pesquisa', this)">🔍 Exercícios</button>
+    <button class="nav-btn" data-view="progresso" onclick="trocarView('progresso', this)">🏆 Progresso</button>
+  </nav>
+
+  <main class="conteudo">
+
+    <!-- DASHBOARD -->
+    <div id="view-dashboard" class="view ativa">
+      <h2 class="saudacao" id="saudacao">Bem-vindo</h2>
+      <p class="subt">O que vamos treinar hoje?</p>
+      <div class="grid-cards">
+        <div class="card-nav" onclick="trocarView('relatorio', document.querySelector('[data-view=relatorio]'))">
+          <div class="icone">📊</div>
+          <h3>Relatório pessoal</h3>
+          <p>Acompanhe seu treino de hoje</p>
+        </div>
+        <div class="card-nav" onclick="trocarView('pesquisa', document.querySelector('[data-view=pesquisa]'))">
+          <div class="icone">🔍</div>
+          <h3>Pesquisar exercícios</h3>
+          <p>Filtre por grupo muscular</p>
+        </div>
+        <div class="card-nav" onclick="trocarView('progresso', document.querySelector('[data-view=progresso]'))">
+          <div class="icone">🏆</div>
+          <h3>Meu progresso</h3>
+          <p>Veja sua evolução</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RELATÓRIO -->
+    <div id="view-relatorio" class="view">
+      <h2>Relatório de hoje</h2>
+      <div class="grid-stats">
+        <div class="stat-card">
+          <span class="stat-label">⏱ Tempo de treino hoje</span>
+          <span class="stat-valor" id="stat-tempo-hoje">0 min</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">🏋 Exercícios hoje</span>
+          <span class="stat-valor" id="stat-exercicios-hoje">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">📅 Frequência semanal</span>
+          <span class="stat-valor" id="stat-freq-semana">0 treinos</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Resumo de desempenho</h3>
+        <p id="resumo-desempenho" class="resumo">—</p>
+      </div>
+
+      <div class="card">
+        <h3>📈 Semana</h3>
+        <div class="grafico" id="grafico-semana"></div>
+      </div>
+
+      <div class="card">
+        <h3>Adicionar treino</h3>
+        <div class="form-treino">
+          <select id="treino-exercicio"></select>
+          <input type="number" id="treino-tempo" min="1" placeholder="Minutos" />
+          <button class="btn btn-primario" onclick="adicionarTreino()">+ Adicionar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Exercícios feitos hoje</h3>
+        <ul id="lista-exercicios-hoje" class="lista-ex"></ul>
+      </div>
+    </div>
+
+    <!-- PESQUISA -->
+    <div id="view-pesquisa" class="view">
+      <h2>Pesquisar exercícios</h2>
+      <div class="card">
+        <div class="filtros">
+          <select id="filtro-musculo">
+            <option value="">Todos os músculos</option>
+            <option>Peito</option><option>Costas</option><option>Pernas</option>
+            <option>Bíceps</option><option>Tríceps</option><option>Ombros</option>
+            <option>Abdômen</option>
+          </select>
+          <input id="filtro-nome" type="text" placeholder="🔍 Buscar por nome..." />
+          <button class="btn btn-primario" onclick="pesquisarExercicios()">Pesquisar</button>
+        </div>
+      </div>
+      <div id="resultados-exercicios" class="grid-cards"></div>
+    </div>
+
+    <!-- PROGRESSO -->
+    <div id="view-progresso" class="view">
+      <h2>Meu progresso</h2>
+      <div class="grid-stats">
+        <div class="stat-card"><span class="stat-label">Total de treinos</span><span class="stat-valor" id="prog-total">0</span></div>
+        <div class="stat-card"><span class="stat-label">Total de minutos</span><span class="stat-valor" id="prog-min">0</span></div>
+        <div class="stat-card"><span class="stat-label">Músculo mais treinado</span><span class="stat-valor" id="prog-musculo">—</span></div>
+        <div class="stat-card"><span class="stat-label">Frequência semanal</span><span class="stat-valor" id="prog-freq">0</span></div>
+      </div>
+      <div class="card">
+        <h3>💬 Mensagem para você</h3>
+        <p id="prog-mensagem" class="resumo">—</p>
+      </div>
+    </div>
+
+  </main>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
